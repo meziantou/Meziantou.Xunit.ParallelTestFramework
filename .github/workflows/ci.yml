@@ -20,12 +20,12 @@ jobs:
   create_nuget:
     runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v4.3.1
     - run: dotnet test Meziantou.Xunit.ParallelTestFramework.slnx --configuration Release
     - run: dotnet pack Meziantou.Xunit.ParallelTestFramework.slnx --configuration Release --output ${{ env.NuGetDirectory }} --no-build /bl
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v4.6.2
       with:
         name: nuget
         if-no-files-found: error
